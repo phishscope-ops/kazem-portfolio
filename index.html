@@ -67,6 +67,7 @@ nav.scrolled{background:rgba(8,8,15,.78);backdrop-filter:blur(18px);border-botto
 /* ---------- hero ---------- */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 5vw 60px;overflow:hidden}
 #particles{position:absolute;inset:0;z-index:0}
+.hero3d{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-glow{position:absolute;width:640px;height:640px;border-radius:50%;filter:blur(140px);opacity:.22;z-index:0}
 .glow1{background:#7c5cff;top:-180px;left:-140px}
 .glow2{background:#38e1c6;bottom:-220px;right:-160px}
@@ -285,6 +286,7 @@ footer{border-top:1px solid var(--line);padding:44px 5vw;background:var(--bg2)}
 
 <header class="hero" id="top">
   <canvas id="particles"></canvas>
+  <canvas class="hero3d" aria-hidden="true"></canvas>
   <div class="hero-glow glow1"></div>
   <div class="hero-glow glow2"></div>
   <div class="hero-inner">
@@ -798,8 +800,14 @@ function drawPts(){
   }
   requestAnimationFrame(drawPts);
 }
-sizeCanvas(); initPts(); drawPts();
-window.addEventListener('resize', () => { sizeCanvas(); initPts(); });
+const weakDevice = matchMedia('(prefers-reduced-motion: reduce)').matches
+  || (navigator.connection && navigator.connection.saveData)
+  || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2
+  || ((navigator.hardwareConcurrency || 8) <= 4 && (navigator.deviceMemory || 8) <= 4);
+if (!weakDevice) {
+  sizeCanvas(); initPts(); drawPts();
+  window.addEventListener('resize', () => { sizeCanvas(); initPts(); });
+}
 
 /* ---------- contact form ---------- */
 function compose(){
@@ -827,5 +835,7 @@ applyLang();
 window.addEventListener('load', () => setTimeout(() => document.querySelectorAll('#preloader').forEach(p => p.classList.add('done')), 500));
 setTimeout(() => document.querySelectorAll('#preloader').forEach(p => p.classList.add('done')), 4000);
 </script>
+<script src="assets/hero3d.js"></script>
+<script>initHero3D(document.querySelector(".hero3d"), { count: 0, shape: true, spin: 0.0002, opacity: 0.5 });</script>
 </body>
 </html>
