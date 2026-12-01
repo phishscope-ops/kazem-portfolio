@@ -671,7 +671,7 @@ function renderMarquee(){
 }
 function renderStory(){
   $('#storyGrid').innerHTML = STORY.map((s,i) => `
-    <div class="story-card reveal"><div class="num">0${i+1}</div><h3>${L(s.t)}</h3><p>${L(s.b)}</p></div>`).join('');
+    <div class="story-card reveal"><div class="num">0${i+1}</div><h3>${L(s).t}</h3><p>${L(s).b}</p></div>`).join('');
 }
 function renderExp(){
   $('#timeline').innerHTML = EXP.map(e => `
